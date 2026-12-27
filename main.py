@@ -58,7 +58,7 @@ for i in intensities:
         symbol = "@"
     elif 85 <= i <= 170:
         symbol = "*"
-    elif 171 <= i < 255:
+    elif 171 <= i <= 255:
         symbol = "."
     new_lst_ascii.append(symbol)
 # print(new_lst_ascii)
