@@ -1,12 +1,17 @@
 import pathlib
+import sys
 
 from PIL import Image
 
 fp = input("Введите путь файла: ")
 path_obj = pathlib.Path(fp)
 
+try:
+    img = Image.open(fp, mode="r", formats=None)
+except FileNotFoundError:
+    print("Файл не найден!")
+    sys.exit("Ошибка!")
 
-img = Image.open(fp, mode="r", formats=None)
 
 width = img.width  # ширина
 height = img.height  # высота
@@ -16,13 +21,17 @@ mode = img.mode  # формат пикселей (rgb и тд)
 
 new_width = 80
 new_height = round((new_width * height) / (width * 2))
+
+if not new_height:
+    new_height = 1
+
 # print(new_height)
 
 resized_img = img.resize((new_width, new_height), resample=Image.Resampling.LANCZOS)
-# rgb_img = resized_img.convert("RGB")
+rgb_img = resized_img.convert("RGB")
 
 pixels = list(
-    resized_img.getdata()
+    rgb_img.getdata()
 )  # извлекаем все пиксели из картинки и делаем из них список обычный
 # print(pixels)
 
